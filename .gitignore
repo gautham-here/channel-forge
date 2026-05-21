@@ -1,0 +1,23 @@
+# MATLAB
+*.asv
+*.m~
+*.mlx~
+slprj/
+codegen/
+
+# Results
+results/figures/*
+results/logs/*
+results/metrics/*
+results/checkpoints/*
+results/exported_data/*
+
+# ML Models
+ml/trained_models/*
+
+# Data
+*.mat
+
+# OS Files
+.DS_Store
+Thumbs.db
