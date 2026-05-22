@@ -1,10 +1,20 @@
-clc;
-clear;
-close all;
+addpath(genpath(pwd));
 
-root_path = fileparts(mfilename('fullpath'));
-addpath(genpath(root_path));
+requiredFolders = {
+    'results',
+    'results/figures',
+    'results/metrics',
+    'results/logs',
+    'results/exported_data',
+    'results/checkpoints'
+};
 
-disp('========================================');
-disp(' Channel Forge Initialized Successfully ');
-disp('========================================');
+for i = 1:length(requiredFolders)
+
+    if ~exist(requiredFolders{i}, 'dir')
+        mkdir(requiredFolders{i});
+    end
+
+end
+
+seed_initializer(42);

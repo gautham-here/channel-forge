@@ -3,53 +3,70 @@
 ## MATLAB Version
 
 Recommended:
-- MATLAB R2022a or newer
+- MATLAB R2022b or later
+
+Minimum:
+- MATLAB R2021a
 
 ---
 
-# Required Toolboxes
+# Required MATLAB Toolboxes
 
-## Core Toolboxes
+## Mandatory
 
 - Communications Toolbox
 - Signal Processing Toolbox
-- DSP System Toolbox
 
-## AI/ML Toolboxes
+---
+
+## Recommended (Future Phases)
 
 - Deep Learning Toolbox
-
-## Optional Toolboxes
-
-- Phased Array System Toolbox
+- DSP System Toolbox
 - Parallel Computing Toolbox
 
 ---
 
-# Recommended Hardware
+# Supported Features by Phase
 
-## Minimum
-
-- Intel i5 / Ryzen 5
-- 8 GB RAM
-
-## Recommended
-
-- Intel i7 / Ryzen 7
-- 16+ GB RAM
-- NVIDIA GPU (for ML training)
+| Phase | Features |
+|---|---|
+| Phase 1 | AWGN channel, BER analysis |
+| Phase 2 | Rayleigh/Rician fading, ZF/MMSE equalization |
+| Phase 3 | OFDM PHY simulation |
+| Phase 4 | MIMO systems and beamforming |
+| Phase 5 | CNN/LSTM/Transformer equalizers |
 
 ---
 
-# Tested Platform
+# Hardware Recommendations
 
-- Windows 11
-- MATLAB R2024a
+Minimum:
+- Intel i5 / Ryzen 5
+- 8 GB RAM
+
+Recommended:
+- Intel i7 / Ryzen 7
+- 16 GB RAM
+- GPU acceleration for ML phases
+
+---
+
+# Operating System Support
+
+- Windows 10/11
+- Ubuntu 20.04+
+- macOS Monterey+
 
 ---
 
 # Notes
 
-- GPU acceleration is optional.
-- All experiments are reproducible using fixed random seeds.
-- Results are automatically stored in the results/ directory.
+- Figures are automatically exported to:
+  results/figures/
+
+- Metrics are automatically stored in:
+  results/metrics/
+
+- Logs are automatically stored in:
+  results/logs/

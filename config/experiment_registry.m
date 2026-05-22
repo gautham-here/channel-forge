@@ -1,6 +1,19 @@
-function experiment_registry(config)
-    disp('----------------------------------------');
-    disp('Running Experiment: AWGN Baseline');
-    disp('----------------------------------------');
-    exp_awgn_baseline(config);
+function registry = experiment_registry()
+
+registry = {
+
+    struct( ...
+        'name', 'AWGN Baseline', ...
+        'handle', @exp_awgn_baseline)
+
+    struct( ...
+        'name', 'Rayleigh ZF/MMSE', ...
+        'handle', @exp_rayleigh_zf_mmse)
+
+    struct( ...
+        'name', 'Rician ZF/MMSE', ...
+        'handle', @exp_rician_zf_mmse)
+
+};
+
 end

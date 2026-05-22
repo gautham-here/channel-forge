@@ -1,21 +1,55 @@
 function exp_awgn_baseline(config)
-    logger('Starting AWGN Baseline Experiment');
-    seed_initializer(config.seed);
-    txBits = randi([0 1], config.numBits, 1);
+
+logger('Starting AWGN Baseline Experiment');
+
+seed_initializer(config.seed);
+
+snr_db = config.snr_db;
+
+numSymbols = config.num_symbols;
+
+berValues = zeros(size(snr_db));
+
+finalRxSymbols = [];
+
+for idx = 1:length(snr_db)
+
+    snr = snr_db(idx);
+
+    txBits = randi([0 1], numSymbols * 2, 1);
+
     txSymbols = qpsk_modulator(txBits);
-    berValues = zeros(length(config.snr_db),1);
-    for idx = 1:length(config.snr_db)
-        snr = config.snr_db(idx);
-        [rxSignal, ~] = awgn_channel(txSymbols, snr);
-        rxBits = qpsk_demodulator(rxSignal);
-        ber = calculate_ber(txBits, rxBits);
-        berValues(idx) = ber;
-        fprintf('SNR = %d dB | BER = %e\n', snr, ber);
+
+    rxSignal = awgn_channel(txSymbols, snr);
+
+    rxBits = qpsk_demodulator(rxSignal);
+
+    ber = calculate_ber(txBits, rxBits);
+    berValues(idx) = max(ber, 1e-6);
+
+    fprintf( ...
+        'SNR = %d dB | BER = %.6e\n', ...
+        snr, ...
+        berValues(idx));
+
+    if snr == 20
+        finalRxSymbols = rxSignal;
     end
-    if config.enablePlots
-        plot_ber_curve(config.snr_db, berValues);
-        plot_constellation(rxSignal, ...
-            ['Received Constellation at ', num2str(snr), ' dB']);
-    end
-    logger('AWGN Baseline Experiment Completed');
+
+end
+
+plot_ber_curve( ...
+    snr_db, ...
+    berValues, ...
+    'AWGN BER Performance', ...
+    'QPSK over AWGN', ...
+    'results/figures/awgn/awgn_ber.png');
+
+plot_constellation( ...
+    finalRxSymbols, ...
+    'AWGN Constellation at 20 dB', ...
+    'results/figures/awgn/awgn_constellation.png');
+
+logger('AWGN Baseline Experiment Completed');
+
 end
